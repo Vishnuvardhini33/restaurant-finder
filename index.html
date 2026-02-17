@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Finder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <h2>🍴 Restaurant Finder</h2>
+    <div class="nav-buttons">
+      <a href="user-login.html" class="btn">User Login</a>
+      <a href="restaurant-login.html" class="btn">Restaurant Login</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <input type="text" id="searchInput" placeholder="Search Restaurants..." oninput="searchRestaurant()">
+
+    <!-- Category Buttons -->
+    <div class="category-buttons">
+      <button class="btn-filter" onclick="filterCategory('All')">All</button>
+      <button class="btn-filter" onclick="filterCategory('Biryani')">Biryani</button>
+      <button class="btn-filter" onclick="filterCategory('Desserts')">Desserts</button>
+      <button class="btn-filter" onclick="filterCategory('Coffee & Snacks')">Coffee</button>
+      <button class="btn-filter" onclick="filterCategory('Fast Food')">Fast Food</button>
+      <button class="btn-filter" onclick="filterCategory('Chinese')">Chinese</button>
+      <button class="btn-filter" onclick="filterCategory('Indian')">Indian</button>
+      <button class="btn-filter" onclick="filterCategory('Open')">Open</button>
+      <button class="btn-filter" onclick="filterCategory('Opening Soon')">Opening Soon</button>
+    </div>
+
+    <div class="restaurant-list" id="restaurantList"></div>
+  </div>
+
+  <script>
+    let restaurants = [
+      {id:1, name:"Sri Venkateswara Biryani", rating:4.5, status:"Open", location:"Guntur Main Road, Guntur, India", category:"Biryani", image:"images/biryani.jpg"},
+      {id:2, name:"Cafe Coffee Day", rating:4.2, status:"Open", location:"Arundelpet, Guntur, India", category:"Coffee & Snacks", image:"images/coffee.jpg"},
+      {id:3, name:"Hotel Green Park", rating:4.0, status:"Open", location:"Brodipet, Guntur, India", category:"Indian", image:"images/greenpark.jpg"},
+      {id:4, name:"The Sweet House", rating:4.3, status:"Open", location:"Guntur Bus Stand, Guntur, India", category:"Desserts", image:"images/desserts.jpg"},
+      {id:5, name:"Andhra Spice", rating:4.4, status:"Open", location:"Jubilee Hills Road, Guntur, India", category:"Indian", image:"images/andhra.jpg"},
+      {id:6, name:"Burger Hub", rating:null, status:"Opening Soon", location:"Mangalagiri, Guntur, India", category:"Fast Food", image:"images/burger.jpg"},
+      {id:7, name:"Sizzling China", rating:null, status:"Opening Soon", location:"Tadepalli, Guntur, India", category:"Chinese", image:"images/chinese.jpg"},
+      {id:8, name:"Cafe Mocha", rating:null, status:"Opening Soon", location:"Ponnur, Guntur, India", category:"Coffee & Snacks", image:"images/mocha.jpg"},
+      {id:9, name:"Pizza Planet", rating:null, status:"Opening Soon", location:"Nagarjuna Circle, Guntur, India", category:"Fast Food", image:"images/pizza.jpg"},
+      {id:10, name:"The Dessert Lounge", rating:null, status:"Opening Soon", location:"Tenali, Guntur, India", category:"Desserts", image:"images/dessertlounge.jpg"}
+    ];
+
+    let restaurantList = document.getElementById("restaurantList");
+    let currentCategory = "All";
+
+    function displayRestaurants(data){
+      restaurantList.innerHTML = "";
+      data.forEach(r => {
+        restaurantList.innerHTML += `
+          <div class="card">
+            <img src="${r.image}" alt="${r.name}">
+            <h3>${r.name}</h3>
+            <p><b>Status:</b> ${r.status}</p>
+            ${r.status === "Open" ? `<p><b>Rating:</b> ⭐ ${r.rating}</p>` : ""}
+            <p><b>Location:</b> ${r.location}</p>
+            ${r.status === "Open" ? `<a href="restaurant.html?id=${r.id}" class="btn">View Details</a>` : ""}
+          </div>
+        `;
+      });
+    }
+
+    function filterCategory(cat){
+      currentCategory = cat;
+      searchRestaurant();
+    }
+
+    function searchRestaurant(){
+      let searchValue = document.getElementById("searchInput").value.toLowerCase();
+      let filtered = restaurants.filter(r => {
+        let categoryMatch = currentCategory === "All" || 
+                            (currentCategory === "Open" && r.status==="Open") || 
+                            (currentCategory === "Opening Soon" && r.status==="Opening Soon") ||
+                            r.category === currentCategory;
+        let searchMatch = r.name.toLowerCase().includes(searchValue);
+        return categoryMatch && searchMatch;
+      });
+      displayRestaurants(filtered);
+    }
+
+    displayRestaurants(restaurants);
+  </script>
+</body>
+</html>

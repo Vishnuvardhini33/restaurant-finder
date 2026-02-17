@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Details</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <h2>🍴 Restaurant Finder</h2>
+    <div class="nav-buttons">
+      <a href="index.html" class="btn">Home</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 id="resName"></h1>
+    <img id="resImage" src="" alt="Restaurant Image">
+    <div class="card" style="margin:auto;">
+      <p><b>Rating:</b> ⭐ <span id="resRating"></span></p>
+      <p><b>Ambience:</b> <span id="resAmbience"></span></p>
+      <p><b>Speciality:</b> <span id="resSpeciality"></span></p>
+      <p><b>Location:</b> <span id="resLocation"></span></p>
+      <a id="routeBtn" href="#" target="_blank" class="btn" style="margin-top:10px;">Get Route</a>
+    </div>
+  </div>
+
+<script>
+let restaurants = [
+  {id:1, name:"Sri Venkateswara Biryani",rating:4.5, ambience:"Family Friendly", speciality:"Hyderabadi Biryani", location:"Guntur Main Road, Guntur, India", image:"images/biryani.jpg"},
+  {id:2, name:"Cafe Coffee Day", rating:4.2, ambience:"Cozy", speciality:"Coffee & Snacks", location:"Arundelpet, Guntur, India", image:"images/coffee.jpg"},
+  {id:3, name:"Hotel Green Park", rating:4.0, ambience:"Casual", speciality:"Indian & Chinese Cuisine", location:"Brodipet, Guntur, India", image:"images/greenpark.jpg"},
+  {id:4, name:"The Sweet House", rating:4.3, ambience:"Casual", speciality:"Desserts & Snacks", location:"Guntur Bus Stand, Guntur, India", image:"images/desserts.jpg"},
+  {id:5, name:"Andhra Spice", rating:4.4, ambience:"Family Friendly", speciality:"Andhra Thali, Spicy Curries", location:"Jubilee Hills Road, Guntur, India", image:"images/andhra.jpg"}
+];
+
+let params = new URLSearchParams(window.location.search);
+let id = params.get("id");
+let restaurant = restaurants.find(r => r.id == id);
+
+if(restaurant){
+  document.getElementById("resName").innerText = restaurant.name;
+  document.getElementById("resRating").innerText = restaurant.rating;
+  document.getElementById("resAmbience").innerText = restaurant.ambience;
+  document.getElementById("resSpeciality").innerText = restaurant.speciality;
+  document.getElementById("resLocation").innerText = restaurant.location;
+  document.getElementById("resImage").src = restaurant.image;
+
+  document.getElementById("routeBtn").href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(restaurant.location)}`;
+}else{
+  document.getElementById("resName").innerText = "Restaurant Not Found";
+  document.getElementById("routeBtn").style.display="none";
+  document.getElementById("resImage").style.display="none";
+}
+</script>
+</body>
+</html>

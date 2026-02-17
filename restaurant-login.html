@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="login-box">
+    <h2>Restaurant Login</h2>
+    <input type="text" id="resEmail" placeholder="Restaurant Email/ID" required>
+    <input type="password" id="resPassword" placeholder="Enter Password" required>
+    <button onclick="restaurantLogin()">Login</button>
+  </div>
+
+  <script>
+    function restaurantLogin(){
+      let email = document.getElementById('resEmail').value;
+      let password = document.getElementById('resPassword').value;
+
+      if(email && password){
+        window.location.href = 'restaurant-dashboard.html';
+      } else {
+        alert('Please enter email and password');
+      }
+    }
+  </script>
+</body>
+</html>

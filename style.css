@@ -1,0 +1,165 @@
+/* General */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: url('images/bg.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* Navbar */
+.navbar {
+  background-color: rgba(255, 99, 71, 0.9);
+  color: white;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-buttons .btn {
+  background: white;
+  color: #ff6347;
+  padding: 8px 15px;
+  border-radius: 6px;
+  text-decoration: none;
+  margin-left: 10px;
+  font-weight: bold;
+}
+
+.nav-buttons .btn:hover {
+  background: #ffe6e6;
+}
+
+/* Container */
+.container {
+  padding: 30px;
+  text-align: center;
+  color: #d76615;
+}
+
+/* Search */
+input {
+  width: 60%;
+  padding: 12px;
+  margin: 20px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* Category buttons */
+.category-buttons {
+  margin: 15px 0;
+}
+
+.btn-filter {
+  padding: 8px 14px;
+  margin: 5px;
+  background-color: #ff6347;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+.btn-filter:hover {
+  background-color: #cc0000;
+}
+
+/* Restaurant cards */
+.restaurant-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  width: 250px;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.card h3 {
+  margin: 10px 0;
+  color: #ff4d4d;
+}
+
+.card a.btn {
+  display: inline-block;
+  margin-top: 10px;
+  background: #ff6347;
+  color: white;
+  padding: 8px 12px;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.card a.btn:hover {
+  background: #cc0000;
+}
+
+/* Menu list */
+.menu-list {
+  list-style: none;
+  padding-left: 0;
+  text-align: left;
+}
+
+.menu-list li {
+  padding: 5px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Login boxes */
+.login-box {
+  width: 350px;
+  margin: 80px auto;
+  background: rgba(255,255,255,0.95);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.login-box input {
+  width: 90%;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.login-box button {
+  width: 95%;
+  padding: 12px;
+  border: none;
+  background: #ff4d4d;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.login-box button:hover {
+  background: #cc0000;
+}
+
+/* Restaurant image in restaurant.html */
+#resImage {
+  width: 100%;
+  max-width: 400px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}

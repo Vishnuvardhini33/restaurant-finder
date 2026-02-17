@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="navbar">
+    <h2>🍴 Restaurant Dashboard</h2>
+    <a href="index.html" class="btn">⬅ Back to Home</a>
+  </div>
+
+  <div class="container">
+    <h2>Add Restaurant Details</h2>
+
+    <form id="restaurantForm">
+      <label>Restaurant Name</label>
+      <input type="text" id="restName" placeholder="Enter restaurant name" required>
+
+      <label>Restaurant Place / Location</label>
+      <input type="text" id="restPlace" placeholder="Enter location (Guntur)" required>
+
+      <label>Speciality</label>
+      <textarea id="restSpecial" rows="3" placeholder="Example: Chicken Biryani, Family Meals..." required></textarea>
+
+      <h3>Add Menu Items</h3>
+      <div id="menuItems">
+        <div class="menu-item">
+          <input type="text" class="menu-name" placeholder="Dish Name" required>
+          <input type="text" class="menu-price" placeholder="Price" required>
+        </div>
+      </div>
+      <button type="button" onclick="addMenuItem()">➕ Add Another Dish</button>
+      <button type="submit">Add Restaurant</button>
+    </form>
+
+    <div class="output" id="outputBox">
+      <h3>✅ Restaurant Added Successfully</h3>
+      <p><b>Name:</b> <span id="showName"></span></p>
+      <p><b>Place:</b> <span id="showPlace"></span></p>
+      <p><b>Speciality:</b> <span id="showSpecial"></span></p>
+
+      <h4>Menu:</h4>
+      <ul class="menu-list" id="showMenu"></ul>
+      <a id="mapLink" class="btn" target="_blank">📍 View in Google Maps</a>
+    </div>
+  </div>
+
+  <script>
+    function addMenuItem(){
+      let menuDiv = document.getElementById("menuItems");
+      let newItem = document.createElement("div");
+      newItem.classList.add("menu-item");
+      newItem.innerHTML = `
+        <input type="text" class="menu-name" placeholder="Dish Name" required>
+        <input type="text" class="menu-price" placeholder="Price" required>
+      `;
+      menuDiv.appendChild(newItem);
+    }
+
+    document.getElementById("restaurantForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      let name = document.getElementById("restName").value;
+      let place = document.getElementById("restPlace").value;
+      let special = document.getElementById("restSpecial").value;
+
+      let menuNames = document.querySelectorAll(".menu-name");
+      let menuPrices = document.querySelectorAll(".menu-price");
+      let menu = [];
+      for(let i=0;i<menuNames.length;i++){
+        if(menuNames[i].value && menuPrices[i].value){
+          menu.push({dish:menuNames[i].value, price:menuPrices[i].value});
+        }
+      }
+
+      document.getElementById("showName").innerText = name;
+      document.getElementById("showPlace").innerText = place;
+      document.getElementById("showSpecial").innerText = special;
+
+      let menuList = document.getElementById("showMenu");
+      menuList.innerHTML = "";
+      menu.forEach(item=>{
+        let li = document.createElement("li");
+        li.innerText = `${item.dish} - ₹${item.price}`;
+        menuList.appendChild(li);
+      });
+
+      document.getElementById("mapLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place);
+      document.getElementById("outputBox").style.display = "block";
+
+      // Save to localStorage
+      localStorage.setItem("newRestaurant", JSON.stringify({name, location: place, speciality: special, menu, status:"Open"}));
+
+      // Reset form
+      document.getElementById("restaurantForm").reset();
+      document.getElementById("menuItems").innerHTML = `<div class="menu-item">
+        <input type="text" class="menu-name" placeholder="Dish Name" required>
+        <input type="text" class="menu-price" placeholder="Price" required>
+      </div>`;
+    });
+  </script>
+</body>
+</html>
